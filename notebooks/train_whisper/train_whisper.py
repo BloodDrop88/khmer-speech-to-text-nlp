@@ -1,4 +1,4 @@
-"""Kaggle GPU kernel: Whisper run 1 (PLAN.md).
+"""Kaggle GPU kernel: Whisper fine-tuning runs (PLAN.md).
 
 Run 1 settings (decided Oct 26):
   - start from vanilla openai/whisper-small
@@ -7,7 +7,12 @@ Run 1 settings (decided Oct 26):
   - select the best checkpoint by CER on FLEURS dev
   - report CER on FLEURS test for: vanilla whisper-small, seanghay/whisper-small-khmer-v2, our model
 
-Push with ./push.sh (bundles src/normalize.py into this file). ./push.sh --smoke does a short test run.
+Variant punct_strip (decided Nov 28): same as run 1, but punctuation is stripped from the training
+labels only. Dev/test keep run 1's text so the length filter keeps the same clips; CER ignores
+punctuation either way. Baselines are skipped (already measured in run 1).
+
+Push with ./push.sh (bundles src/normalize.py into this file). ./push.sh --smoke does a short test run,
+./push.sh --variant=punct_strip pushes the variant to its own Kaggle kernel.
 
 Output (/kaggle/working/):
   model/                    best fine-tuned model + processor
@@ -40,6 +45,13 @@ from transformers import (GenerationConfig, Seq2SeqTrainer, Seq2SeqTrainingArgum
 from normalize import clean_text, normalize_for_cer
 
 SMOKE_TEST = False  # push.sh --smoke sets this to True
+VARIANT = "run1"    # push.sh --variant=... sets this
+
+VARIANTS = {
+    "run1": {"name": "run1_whisper-small_fleurs+slr42", "train_punctuation": "keep", "baselines": True},
+    "punct_strip": {"name": "punctstrip_whisper-small_fleurs+slr42", "train_punctuation": "strip", "baselines": False},
+}
+RUN = VARIANTS[VARIANT]
 
 BASE_MODEL = "openai/whisper-small"
 BASELINES = ["openai/whisper-small", "seanghay/whisper-small-khmer-v2"]
@@ -75,7 +87,7 @@ def load_audio(path):
     return soxr.resample(audio, sr, SR) if sr != SR else audio
 
 
-def fleurs_split(split):
+def fleurs_split(split, punctuation="keep"):
     tsv = hf_hub_download("google/fleurs", f"data/km_kh/{split}.tsv", repo_type="dataset")
     tar_path = hf_hub_download("google/fleurs", f"data/km_kh/audio/{split}.tar.gz", repo_type="dataset")
     with tarfile.open(tar_path) as tar:
@@ -83,12 +95,12 @@ def fleurs_split(split):
     rows = []
     with open(tsv, encoding="utf-8", newline="") as f:
         for r in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-            rows.append({"path": f"{DATA}/fleurs/{split}/{r[1]}", "text": clean_text(r[2]),
+            rows.append({"path": f"{DATA}/fleurs/{split}/{r[1]}", "text": clean_text(r[2], punctuation=punctuation),
                          "raw": r[2], "gender": r[6].lower(), "source": "fleurs"})
     return rows
 
 
-def slr42():
+def slr42(punctuation="keep"):
     zip_path = f"{DATA}/km_kh_male.zip"
     for url in SLR42_URLS:
         if subprocess.run(["wget", "-q", "-O", zip_path, url]).returncode == 0:
@@ -101,7 +113,8 @@ def slr42():
     with open(f"{DATA}/km_kh_male/line_index.tsv", encoding="utf-8") as f:
         for line in f:
             utt_id, _, text = line.rstrip("\n").split("\t")
-            rows.append({"path": f"{DATA}/km_kh_male/wavs/{utt_id}.wav", "text": clean_text(text, remove_spaces=True),
+            rows.append({"path": f"{DATA}/km_kh_male/wavs/{utt_id}.wav",
+                         "text": clean_text(text, remove_spaces=True, punctuation=punctuation),
                          "raw": text, "gender": "male", "source": "slr42"})
     return rows
 
@@ -210,12 +223,13 @@ def main():
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(f"{OUT}/results", exist_ok=True)
     n_gpu = torch.cuda.device_count()
-    print("GPUs:", [torch.cuda.get_device_name(i) for i in range(n_gpu)], "| smoke test:", SMOKE_TEST)
+    print("GPUs:", [torch.cuda.get_device_name(i) for i in range(n_gpu)], "| smoke test:", SMOKE_TEST,
+          "| variant:", VARIANT, RUN)
 
     processor = WhisperProcessor.from_pretrained(BASE_MODEL, language=LANGUAGE, task=TASK)
     tok = processor.tokenizer
 
-    train_rows = fleurs_split("train") + slr42()
+    train_rows = fleurs_split("train", RUN["train_punctuation"]) + slr42(RUN["train_punctuation"])
     dev_rows, test_rows = fleurs_split("dev"), fleurs_split("test")
     if SMOKE_TEST:
         train_rows, dev_rows, test_rows = train_rows[::40], dev_rows[:32], test_rows[:32]
@@ -226,7 +240,7 @@ def main():
     summary = []
 
     # Baselines first, so their numbers exist even if training fails.
-    for name in BASELINES:
+    for name in BASELINES if RUN["baselines"] else []:
         m = WhisperForConditionalGeneration.from_pretrained(name).to(DEVICE, dtype=DTYPE)
         # seanghay's generation config predates the language= argument; reuse the base model's
         m.generation_config = GenerationConfig.from_pretrained(BASE_MODEL)
@@ -292,7 +306,7 @@ def main():
 
     best = trainer.model.to(DEVICE, dtype=DTYPE).eval()
     best.config.use_cache = True
-    evaluate_and_save(best, processor, test, "run1_whisper-small_fleurs+slr42", "fleurs_test", summary)
+    evaluate_and_save(best, processor, test, RUN["name"], "fleurs_test", summary)
     write_summary(summary)
     print(open(f"{OUT}/results/cer_summary.csv").read())
     shutil.rmtree(CKPT, ignore_errors=True)

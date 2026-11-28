@@ -1,0 +1,2 @@
+model,test_set,n,cer,cer_male,cer_female
+punctstrip_whisper-small_fleurs+slr42,fleurs_test,718,0.2861264754519017,0.309830432269253,0.22802943838797277

@@ -23,3 +23,5 @@ PLAN.md
 report/
 # Kaggle push bundles
 notebooks/*/build/
+# Scratch output from the XLM-R trainer (notebooks/analysis/03)
+notebooks/analysis/xlmr-output/
