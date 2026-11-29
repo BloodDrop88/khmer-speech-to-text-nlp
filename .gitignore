@@ -22,6 +22,9 @@ PLAN.md
 *.pdf
 report/
 # Kaggle push bundles
-notebooks/*/build/
-# Scratch output from the XLM-R trainer (notebooks/analysis/03)
-notebooks/analysis/xlmr-output/
+training/*/build/
+
+# Large Kaggle outputs (stay on Kaggle / local disk; GitHub limit is 100 MB per file)
+*.safetensors
+*.bin
+results/*/logprobs_*.npz

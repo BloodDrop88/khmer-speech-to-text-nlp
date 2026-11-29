@@ -5,7 +5,7 @@ Words are counted with khmer-nltk's word segmenter (Khmer has no spaces between 
 Sentence lengths use the cleaned training text (src/normalize.py), without spaces.
 
 Usage:
-    python src/dataset_stats.py      # writes results/dataset_stats.{csv,md} + results/fig_*.png
+    python src/dataset_stats.py      # writes results/dataset_stats.{csv,md} + results/figures/fig_data_distribution.png
 """
 
 import csv
@@ -102,8 +102,8 @@ def histograms(rows):
         style(ax, xlabel)
     axes[0].legend(frameon=False, fontsize=8, labelcolor=INK)
     fig.tight_layout()
-    fig.savefig(f"{OUT}/fig_data_distribution.png", bbox_inches="tight")
-    print(f"wrote {OUT}/fig_data_distribution.png")
+    fig.savefig(f"{OUT}/figures/fig_data_distribution.png", bbox_inches="tight")
+    print(f"wrote {OUT}/figures/fig_data_distribution.png")
 
 
 def main():

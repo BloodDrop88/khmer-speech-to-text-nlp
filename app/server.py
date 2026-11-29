@@ -3,7 +3,7 @@
 Run from the project root:
     khmer-stt
     python app/server.py                                  # seanghay checkpoint
-    ASR_MODEL=results/run1/model python app/server.py     # our fine-tuned model
+    ASR_MODEL=<folder with a fine-tuned model, e.g. Kaggle output model/> python app/server.py     # our fine-tuned model
 Then open http://localhost:5050
 
 The browser sends ~3 s chunks of mic audio (PLAN.md D6). Each chunk is transcribed

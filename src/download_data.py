@@ -6,7 +6,7 @@
   data/raw/slr42/km_kh_male/                SLR42 audio + line_index.tsv (OpenSLR, 866 MB zip)
 
 FLEURS audio is not needed locally: training and evaluation run on Kaggle
-(notebooks/train_whisper), which downloads its own copy.
+(training/kaggle_job.py), which downloads its own copy.
 """
 
 import os

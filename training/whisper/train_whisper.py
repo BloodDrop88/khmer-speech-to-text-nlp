@@ -11,8 +11,16 @@ Variant punct_strip (decided Nov 28): same as run 1, but punctuation is stripped
 labels only. Dev/test keep run 1's text so the length filter keeps the same clips; CER ignores
 punctuation either way. Baselines are skipped (already measured in run 1).
 
-Push with ./push.sh (bundles src/normalize.py into this file). ./push.sh --smoke does a short test run,
-./push.sh --variant=punct_strip pushes the variant to its own Kaggle kernel.
+Data loading lives in src/data.py (shared with training/xlsr/train_xlsr.py, so both models see the same
+clips). Run 1 and punct_strip ran on Kaggle before that code was moved out of this file (Nov 28); the
+behaviour is unchanged.
+
+Variant long (decided Nov 29): run 1 trained longer (up to 3000 steps instead of 1000), so Whisper gets
+a GPU-time budget closer to XLSR-53's 6 h; run 1's dev CER was still falling at step 1000.
+
+Run it on Kaggle with training/kaggle_job.py, which bundles src/normalize.py and src/data.py into this file:
+  python training/kaggle_job.py push whisper [--variant punct_strip | --variant long --steps 3000
+                                              --finish-by HH:MM] [--smoke]
 
 Output (/kaggle/working/):
   model/                    best fine-tuned model + processor
@@ -22,46 +30,42 @@ Output (/kaggle/working/):
 """
 
 import csv
-import glob
 import json
 import os
 import shutil
 import subprocess
-import tarfile
 import time
-import zipfile
+from datetime import datetime, timezone
 
 subprocess.run(["pip", "install", "-q", "jiwer"], check=True)
 
 import jiwer
 import numpy as np
-import soundfile as sf
-import soxr
 import torch
-from huggingface_hub import hf_hub_download
-from transformers import (GenerationConfig, Seq2SeqTrainer, Seq2SeqTrainingArguments,
+from transformers import (GenerationConfig, Seq2SeqTrainer, Seq2SeqTrainingArguments, TrainerCallback,
                           WhisperForConditionalGeneration, WhisperProcessor)
 
-from normalize import clean_text, normalize_for_cer
+from normalize import normalize_for_cer
+from data import SR, MAX_LABEL_TOKENS, fleurs_split, slr42, load_and_filter, check_no_overlap
 
-SMOKE_TEST = False  # push.sh --smoke sets this to True
-VARIANT = "run1"    # push.sh --variant=... sets this
+SMOKE_TEST = False  # kaggle_job.py --smoke sets this to True
+VARIANT = "run1"    # kaggle_job.py --variant ... sets this
 
 VARIANTS = {
     "run1": {"name": "run1_whisper-small_fleurs+slr42", "train_punctuation": "keep", "baselines": True},
     "punct_strip": {"name": "punctstrip_whisper-small_fleurs+slr42", "train_punctuation": "strip", "baselines": False},
+    "long": {"name": "long_whisper-small_fleurs+slr42", "train_punctuation": "keep", "baselines": False},
 }
 RUN = VARIANTS[VARIANT]
 
 BASE_MODEL = "openai/whisper-small"
 BASELINES = ["openai/whisper-small", "seanghay/whisper-small-khmer-v2"]
 LANGUAGE, TASK = "khmer", "transcribe"
-SR = 16000
-MAX_AUDIO_S = 30.0
-MAX_LABEL_TOKENS = 448
 
-MAX_STEPS = 1000  # Oct 28: cut from 3000 to finish before the progress presentation; 3000-step run after
+MAX_STEPS = 1000  # run 1 and punct_strip; kaggle_job.py --steps 3000 for the long variant
 EVAL_STEPS = 500
+TRAIN_DEADLINE_UTC = ""  # e.g. "2026-11-29T10:00" (kaggle_job.py --finish-by): fits the steps + hard stop
+SECONDS_PER_STEP = 6.6   # measured in run 1 (1000 steps in 6,394 s on 2x T4, evaluations included)
 LEARNING_RATE = 1e-5
 WARMUP_STEPS = 300
 EFFECTIVE_BATCH = 16
@@ -69,8 +73,6 @@ EFFECTIVE_BATCH = 16
 DATA = "/kaggle/tmp/data"
 CKPT = "/kaggle/tmp/ckpt"
 OUT = "/kaggle/working"
-SLR42_URLS = ["https://www.openslr.org/resources/42/km_kh_male.zip",
-              "https://openslr.trmal.net/resources/42/km_kh_male.zip"]
 
 if SMOKE_TEST:
     MAX_STEPS, EVAL_STEPS, WARMUP_STEPS = 40, 20, 5
@@ -79,65 +81,7 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 DTYPE = torch.float16 if DEVICE == "cuda" else torch.float32
 
 
-# ---------------------------------------------------------------- data
-
-def load_audio(path):
-    audio, sr = sf.read(path, dtype="float32", always_2d=True)
-    audio = audio.mean(axis=1)
-    return soxr.resample(audio, sr, SR) if sr != SR else audio
-
-
-def fleurs_split(split, punctuation="keep"):
-    tsv = hf_hub_download("google/fleurs", f"data/km_kh/{split}.tsv", repo_type="dataset")
-    tar_path = hf_hub_download("google/fleurs", f"data/km_kh/audio/{split}.tar.gz", repo_type="dataset")
-    with tarfile.open(tar_path) as tar:
-        tar.extractall(f"{DATA}/fleurs")
-    rows = []
-    with open(tsv, encoding="utf-8", newline="") as f:
-        for r in csv.reader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-            rows.append({"path": f"{DATA}/fleurs/{split}/{r[1]}", "text": clean_text(r[2], punctuation=punctuation),
-                         "raw": r[2], "gender": r[6].lower(), "source": "fleurs"})
-    return rows
-
-
-def slr42(punctuation="keep"):
-    zip_path = f"{DATA}/km_kh_male.zip"
-    for url in SLR42_URLS:
-        if subprocess.run(["wget", "-q", "-O", zip_path, url]).returncode == 0:
-            break
-    else:
-        raise RuntimeError("SLR42 download failed from all mirrors")
-    with zipfile.ZipFile(zip_path) as z:
-        z.extractall(DATA)
-    rows = []
-    with open(f"{DATA}/km_kh_male/line_index.tsv", encoding="utf-8") as f:
-        for line in f:
-            utt_id, _, text = line.rstrip("\n").split("\t")
-            rows.append({"path": f"{DATA}/km_kh_male/wavs/{utt_id}.wav",
-                         "text": clean_text(text, remove_spaces=True, punctuation=punctuation),
-                         "raw": text, "gender": "male", "source": "slr42"})
-    return rows
-
-
-def attach_audio(rows, tokenizer, name):
-    kept, dropped = [], {"too_long_audio": 0, "too_long_label": 0, "empty": 0}
-    for r in rows:
-        if not r["text"]:
-            dropped["empty"] += 1
-            continue
-        audio = load_audio(r["path"])
-        if len(audio) / SR > MAX_AUDIO_S:
-            dropped["too_long_audio"] += 1
-            continue
-        labels = tokenizer(r["text"]).input_ids
-        if len(labels) > MAX_LABEL_TOKENS:
-            dropped["too_long_label"] += 1
-            continue
-        kept.append({**r, "audio": audio, "labels": labels})
-    hours = sum(len(r["audio"]) for r in kept) / SR / 3600
-    print(f"{name}: kept {len(kept)} clips ({hours:.2f} h), dropped {dropped}")
-    return kept
-
+# ---------------------------------------------------------------- data (loading: src/data.py)
 
 class SpeechDataset(torch.utils.data.Dataset):
     def __init__(self, rows, feature_extractor):
@@ -149,7 +93,7 @@ class SpeechDataset(torch.utils.data.Dataset):
     def __getitem__(self, i):
         r = self.rows[i]
         feats = self.fe(r["audio"], sampling_rate=SR).input_features[0]
-        return {"input_features": feats, "labels": r["labels"]}
+        return {"input_features": feats, "labels": r["whisper_labels"]}
 
 
 class Collator:
@@ -217,6 +161,19 @@ def write_summary(summary):
         w.writerows(summary)
 
 
+class TimeBudget(TrainerCallback):
+    """Stop training (with a final eval + save, so the best checkpoint is still kept) after budget_s seconds."""
+
+    def __init__(self, budget_s):
+        self.start, self.budget_s = time.time(), budget_s
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if time.time() - self.start > self.budget_s and not control.should_training_stop:
+            print(f"time budget reached at step {state.global_step}: stopping after a final eval + save")
+            control.should_training_stop = control.should_evaluate = control.should_save = True
+        return control
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -229,13 +186,15 @@ def main():
     processor = WhisperProcessor.from_pretrained(BASE_MODEL, language=LANGUAGE, task=TASK)
     tok = processor.tokenizer
 
-    train_rows = fleurs_split("train", RUN["train_punctuation"]) + slr42(RUN["train_punctuation"])
-    dev_rows, test_rows = fleurs_split("dev"), fleurs_split("test")
+    train_rows = fleurs_split("train", DATA, RUN["train_punctuation"]) + slr42(DATA, RUN["train_punctuation"])
+    dev_rows, test_rows = fleurs_split("dev", DATA), fleurs_split("test", DATA)
     if SMOKE_TEST:
         train_rows, dev_rows, test_rows = train_rows[::40], dev_rows[:32], test_rows[:32]
-    train = attach_audio(train_rows, tok, "train (FLEURS train + SLR42)")
-    dev = attach_audio(dev_rows, tok, "dev (FLEURS dev)")
-    test = attach_audio(test_rows, tok, "test (FLEURS test)")
+    train = load_and_filter(train_rows, tok, "train (FLEURS train + SLR42)")
+    dev = load_and_filter(dev_rows, tok, "dev (FLEURS dev)")
+    test = load_and_filter(test_rows, tok, "test (FLEURS test)")
+    check_no_overlap(train, dev, "dev")
+    check_no_overlap(train, test, "test")
 
     summary = []
 
@@ -262,6 +221,12 @@ def main():
         refs = tok.batch_decode(label_ids, skip_special_tokens=True)
         return {"cer": cer(refs, hyps)}
 
+    max_steps, budget_s = MAX_STEPS, None
+    if TRAIN_DEADLINE_UTC:  # fit the schedule into the time left when training actually starts
+        deadline = datetime.fromisoformat(TRAIN_DEADLINE_UTC).replace(tzinfo=timezone.utc)
+        budget_s = (deadline - datetime.now(timezone.utc)).total_seconds()
+        fit = int(budget_s / SECONDS_PER_STEP) // EVAL_STEPS * EVAL_STEPS
+        max_steps = max(EVAL_STEPS, min(MAX_STEPS, fit))
     per_device = max(1, EFFECTIVE_BATCH // max(1, n_gpu))
     args = Seq2SeqTrainingArguments(
         output_dir=CKPT,
@@ -269,7 +234,7 @@ def main():
         per_device_eval_batch_size=per_device,
         learning_rate=LEARNING_RATE,
         warmup_steps=WARMUP_STEPS,
-        max_steps=MAX_STEPS,
+        max_steps=max_steps,
         gradient_checkpointing=True,
         fp16=DEVICE == "cuda",
         eval_strategy="steps",
@@ -294,7 +259,9 @@ def main():
         data_collator=Collator(processor, model.config.decoder_start_token_id),
         compute_metrics=compute_metrics,
         processing_class=processor.feature_extractor,
+        callbacks=[TimeBudget(budget_s)] if budget_s else None,
     )
+    print(f"max steps: {max_steps} (of {MAX_STEPS}), deadline: {TRAIN_DEADLINE_UTC or 'none'} UTC")
     start = time.time()
     trainer.train()
     print(f"training took {(time.time() - start) / 60:.1f} min")

@@ -1,0 +1,2 @@
+model,test_set,n,cer,cer_male,cer_female
+xlsr53_fleurs+slr42,fleurs_test,718,0.17333637452243827,0.19646412743271888,0.11665158014876618

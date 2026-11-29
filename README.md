@@ -1,38 +1,62 @@
-# Khmer Speech-to-Text with a Fine-Tuned Whisper Model
+# Khmer Speech-to-Text: Whisper vs. Wav2Vec2-XLSR-53
 
 ITM 454 Natural Language Processing, Final Project (Section 001), American University of Phnom Penh, Fall 2026.
 Team: Chansonaza PAN, Chhumsomary LOEUNG, Vireakpanha CHAMROEUN. Professor: Monyrath BUNTOUN.
 
 **Task.** Automatic speech recognition (ASR) for Khmer, a low-resource language: audio in, Khmer text out.
-We fine-tune OpenAI's Whisper-small on public Khmer speech data, compare it with the zero-shot model and a
-community fine-tune, and explore *why* the models behave as they do using methods from class (tokenization,
-normalization, n-gram language models, text classification, cross-lingual transfer). A small web app shows
-live Khmer captions with a rolling summary.
+We fine-tune two different speech models on the same public Khmer data and compare them:
 
-## Results (FLEURS Khmer test set, 718 clips, character error rate, lower is better)
+- **Whisper-small** (OpenAI): encoder-decoder that writes subword tokens one at a time; its decoder acts as a
+  built-in language model.
+- **Wav2Vec2-XLSR-53** (Meta): encoder only, trained with CTC to pick one character per 20 ms of audio,
+  independently; no built-in language model.
+
+Both are scored with character error rate (CER) on the same 718 FLEURS test clips. We then use methods from
+class (tokenization, text normalization, n-gram language models, class imbalance) to explain *why* they differ.
+
+## Results (FLEURS Khmer test set, 718 clips, CER, lower is better)
 
 <!-- RESULTS -->
+
+## Where to find the evidence
+
+<!-- PROOF MAP -->
 
 ## Repository layout
 
 ```
-├── src/
-│   ├── download_data.py        downloads FLEURS transcripts + SLR42 into data/raw/
-│   ├── normalize.py            Khmer text cleaning (training labels) and scoring normalization (CER)
-│   ├── inspect_text.py         character-level inspection of transcripts
-│   └── dataset_stats.py        dataset table + Figure 1 (results/dataset_stats.*, fig_data_distribution.png)
-├── notebooks/
-│   ├── train_whisper/          Whisper fine-tuning + evaluation, runs on a Kaggle GPU (see below)
-│   ├── prep_cultural/          Kaggle CPU pipeline for the Khmer ASR Cultural Dataset (built, not run)
-│   └── analysis/               Jupyter notebooks, run locally:
-│       ├── 01_tokenization_and_metrics.ipynb
-│       ├── 02_ngram_language_model.ipynb
-│       ├── 03_downstream_topic_classification.ipynb
-│       └── 04_error_analysis.ipynb
-├── app/                        live captioning + summarization web app (Flask + Socket.IO)
-├── results/                    predictions, CER tables, training logs, figures
+├── src/                         shared Python modules
+│   ├── normalize.py             Khmer text cleaning (training labels) and scoring normalization (CER)
+│   ├── data.py                  loads FLEURS + SLR42 the same way for BOTH models; leakage check
+│   ├── download_data.py         downloads FLEURS transcripts + SLR42 into data/raw/ (for the notebooks)
+│   ├── dataset_stats.py         dataset table + Figure 1 (results/dataset_stats.*, results/figures/)
+│   └── inspect_text.py          character-level inspection of transcripts (results/data_inspection.md)
+├── training/                    GPU training jobs, run on Kaggle (2x T4)
+│   ├── kaggle_job.py            push / status / fetch a training job (Windows, macOS, Linux)
+│   ├── whisper/train_whisper.py Whisper-small: run 1, punct_strip, long
+│   └── xlsr/train_xlsr.py       Wav2Vec2-XLSR-53
+├── notebooks/                   analysis, saved with outputs (readable on GitHub without running)
+│   ├── 01_tokenization_and_metrics.ipynb   why CER, tokenizer cost, effect of normalization
+│   ├── 02_ngram_language_model.ipynb       character n-gram LM, perplexity of the models' output
+│   └── 03_model_comparison.ipynb           Whisper vs. XLSR: examples, errors, gender, length, pre-processing
+├── app/                         live captioning + summarization web app (Flask + Socket.IO)
+├── results/
+│   ├── whisper/                 Whisper run 1 (+ zero-shot and seanghay baselines): CER, predictions, logs
+│   ├── whisper_punct_strip/     Whisper trained without punctuation (pre-processing ablation)
+│   ├── whisper_long/            Whisper run 1 trained longer (up to 3000 steps)
+│   ├── xlsr/                    XLSR-53: CER, predictions, logs
+│   └── figures/
 └── requirements.txt
 ```
+
+Each `results/<model>/` folder holds the files written by the Kaggle run: `cer_summary.csv` (CER overall and
+by gender), `pred_*.csv` (every test clip's reference, model output and CER), `log_history.json` (training
+loss and dev CER per evaluation) and `kaggle.log` (the full Kaggle log). `model/` has the configuration and
+tokenizer only; the weights (~1 GB each) are in the Kaggle notebooks' output, not in this repository.
+
+**Why .py and .ipynb.** Code that other code imports, or that runs for hours without anyone watching
+(training on Kaggle, the web app), is in `.py` files. Everything whose point is the output (tables, figures,
+examples, conclusions) is a notebook saved with its outputs.
 
 ## Setup
 
@@ -50,25 +74,36 @@ python src/download_data.py                            # FLEURS transcripts (~1 
 
 **1. Dataset statistics.** `python src/dataset_stats.py` writes `results/dataset_stats.csv` and Figure 1.
 
-**2. Training and evaluation (Kaggle, 2× T4 GPU).** `notebooks/train_whisper/train_whisper.py` downloads
-FLEURS and SLR42 itself, evaluates the two baselines, fine-tunes Whisper-small and evaluates it. It needs a Kaggle
-account and the Kaggle CLI (`kaggle auth login`); set your username in `kernel-metadata.json`, then:
+**2. Training and evaluation (Kaggle, 2x T4 GPU).** Each training script downloads FLEURS and SLR42 itself,
+fine-tunes its model, picks the best checkpoint on FLEURS dev and scores it on FLEURS test. You need a Kaggle
+account with phone verification (for GPU access) and the Kaggle CLI (`pip install kaggle`, then
+`kaggle auth login`). The jobs are pushed to the logged-in account:
 
 ```bash
-cd notebooks/train_whisper
-./push.sh                          # run 1: labels keep punctuation (~2 h)
-./push.sh --variant=punct_strip    # ablation: punctuation removed from training labels (~2 h)
-./push.sh --smoke                  # 15-minute test run
-kaggle kernels output <user>/khmer-whisper-run1 -p ../../results/run1
+python training/kaggle_job.py push whisper                         # run 1 (+ zero-shot and seanghay baselines), ~2 h
+python training/kaggle_job.py push whisper --variant punct_strip   # no punctuation in the training labels, ~2 h
+python training/kaggle_job.py push whisper --variant long --steps 3000 --finish-by 17:00
+                                                                   # run 1 trained longer, ends training by 17:00
+python training/kaggle_job.py push xlsr --smoke                    # 20-minute test on a small subset
+python training/kaggle_job.py push xlsr                            # XLSR-53, ~6.5 h
+python training/kaggle_job.py status xlsr                          # QUEUED / RUNNING / COMPLETE / ERROR
+python training/kaggle_job.py fetch xlsr                           # outputs -> results/xlsr/ (without weights)
 ```
 
-Outputs: `results/*/results/cer_summary.csv` (CER overall and by gender), `pred_*.csv` (every test clip's
-reference, hypothesis and CER) and `log_history.json` (training loss and dev CER). The fine-tuned model weights
-(~1 GB) are not stored in this repository.
+`kaggle_job.py` bundles `src/normalize.py` and `src/data.py` into the training script (a Kaggle script
+kernel is a single file), writes the kernel settings and uploads it. It works on Windows, macOS and Linux;
+the computer that runs it only needs Python and the Kaggle CLI, because the training happens on Kaggle.
 
-**3. Analysis notebooks.** Open `notebooks/analysis/` with the `khmer-stt` kernel and run each notebook top to
-bottom. They only need the transcripts from step 0 and the prediction files in `results/` (already included), so
-no GPU is required. Notebook 03 fine-tunes XLM-R twice (about 10–15 minutes on an M1).
+**Where our runs ran.** All training ran on Kaggle's GPUs (2x NVIDIA T4). No model was trained on a laptop:
+our laptops (an Apple M1 Mac with 8 GB RAM, and a Windows laptop with a 4 GB RTX 3050) do not have enough
+memory to fine-tune these models. Whisper run 1, punct_strip and XLSR-53 were pushed from the Mac
+(Vireakpanha's Kaggle account); Whisper long was pushed from the Windows laptop (a teammate's Kaggle
+account), so that it could use a separate GPU quota. Everything else (data statistics, notebooks, the app)
+ran on the Mac.
+
+**3. Analysis notebooks.** Open `notebooks/` with the `khmer-stt` kernel and run each notebook top to bottom.
+They only need the transcripts from the setup step and the files in `results/` (already included), so no GPU
+is required.
 
 **4. Live captioning app.**
 
@@ -86,7 +121,7 @@ Set `ASR_MODEL=<path to a fine-tuned model folder>` to use another Whisper check
 |---|---|---|
 | Google FLEURS, Khmer (`km_kh`) | train / dev / test | CC BY 4.0 |
 | OpenSLR SLR42, Khmer | train | CC BY-SA 4.0 |
-| SIB-200, Khmer + English | topic labels (notebook 03) | CC BY-SA 4.0 |
+| SIB-200, Khmer + English | tokenizer comparison (notebook 01) | CC BY-SA 4.0 |
 
 ## Use of generative AI
 
