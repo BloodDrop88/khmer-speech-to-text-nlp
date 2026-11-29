@@ -1,0 +1,2 @@
+model,test_set,n,cer,cer_male,cer_female
+long_whisper-small_fleurs+slr42,fleurs_test,718,0.26291840109482806,0.2887468687776993,0.19961430989019638
