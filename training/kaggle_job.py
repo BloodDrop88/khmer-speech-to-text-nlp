@@ -9,6 +9,7 @@ Training runs on Kaggle, not on this computer; this computer only needs Python a
   python training/kaggle_job.py push whisper --variant long --steps 3000 --finish-by 17:00
                                        run 1 trained longer; sized to finish training by 17:00 local time
   python training/kaggle_job.py push xlsr                            Wav2Vec2-XLSR-53
+  python training/kaggle_job.py push whisper_pilots                  3 short Whisper runs (settings check)
   python training/kaggle_job.py push ... --smoke                     short test run (separate kernel)
   python training/kaggle_job.py push ... --build                     bundle only, don't upload
 
@@ -35,6 +36,9 @@ ROOT = Path(__file__).resolve().parent.parent
 JOBS = {
     "whisper": {"script": ROOT / "training/whisper/train_whisper.py"},
     "xlsr": {"script": ROOT / "training/xlsr/train_xlsr.py"},
+    # short pilot runs; reuses train_whisper.py's dataset, collator and CER code
+    "whisper_pilots": {"script": ROOT / "training/whisper/pilot_whisper.py",
+                       "modules": [ROOT / "training/whisper/train_whisper.py"]},
 }
 WHISPER_VARIANTS = ("run1", "punct_strip", "long")
 RESULTS_DIR = {"run1": "whisper", "punct_strip": "whisper_punct_strip", "long": "whisper_long"}
@@ -68,6 +72,8 @@ def kaggle_user(args):
 def slug(args):
     if args.model == "xlsr":
         s = "khmer-xlsr53"
+    elif args.model == "whisper_pilots":
+        s = "khmer-whisper-pilots"
     else:
         s = "khmer-whisper-" + args.variant.replace("_", "-")
     return s + "-smoke" if args.smoke else s
@@ -95,13 +101,30 @@ def finish_by_utc(hhmm):
 
 def bundle(args):
     read = lambda p: p.read_text(encoding="utf-8")
-    drop = lambda text, *prefixes: "\n".join(l for l in text.split("\n") if not l.startswith(prefixes))
+
+    def drop(text, *prefixes):
+        """Remove the import lines starting with these prefixes, including "(...)" continuation lines."""
+        out, skipping = [], False
+        for line in text.split("\n"):
+            if skipping:
+                skipping = ")" not in line
+            elif line.startswith(prefixes):
+                skipping = "(" in line and ")" not in line
+            else:
+                out.append(line)
+        return "\n".join(out)
     script = JOBS[args.model]["script"]
-    code = "\n".join([
-        read(ROOT / "src/normalize.py"),
-        drop(read(ROOT / "src/data.py"), "from normalize import"),
-        drop(read(script), "from normalize import", "from data import"),
-    ])
+    parts = [read(ROOT / "src/normalize.py"), drop(read(ROOT / "src/data.py"), "from normalize import")]
+    for module in JOBS[args.model].get("modules", []):  # bundled as a library: without its main() call
+        text, n = re.subn(r'\nif __name__ == "__main__":\n    main\(\)\n', "\n",
+                          drop(read(module), "from normalize import", "from data import"))
+        if n != 1:
+            sys.exit(f"could not remove the main() call from {module.name}")
+        parts.append(text)
+    imports = ("from normalize import", "from data import") + tuple(
+        f"from {m.stem} import" for m in JOBS[args.model].get("modules", []))
+    parts.append(drop(read(script), *imports))
+    code = "\n".join(parts)
     if args.smoke:
         code = set_line(code, "SMOKE_TEST = ", "SMOKE_TEST = True")
     if args.steps:
@@ -111,7 +134,7 @@ def bundle(args):
         if args.finish_by:
             code = set_line(code, 'TRAIN_DEADLINE_UTC = ""', f'TRAIN_DEADLINE_UTC = "{finish_by_utc(args.finish_by)}"')
     for line in code.split("\n"):
-        if re.match(r"^(SMOKE_TEST|VARIANT|MAX_STEPS|TRAIN_DEADLINE_UTC) = ", line):
+        if re.match(r"^(SMOKE_TEST|VARIANT|MAX_STEPS|TRAIN_DEADLINE_UTC|PILOT_STEPS.*) = ", line):
             print("  " + line.split("  #")[0])
 
     build = script.parent / "build"
@@ -158,17 +181,18 @@ def fetch(args):
     ref = f"{args.kaggle_user}/{slug(args)}"
     if "COMPLETE" not in status(args):
         sys.exit(f"{ref} has not finished; fetch it when the status is COMPLETE.")
-    name = "xlsr" if args.model == "xlsr" else RESULTS_DIR[args.variant]
+    name = {"xlsr": "xlsr", "whisper_pilots": "whisper_pilots"}.get(args.model) or RESULTS_DIR[args.variant]
     dest = Path(args.dest) if args.dest else ROOT / "results" / (name + ("_smoke" if args.smoke else ""))
     if dest.exists() and any(dest.iterdir()) and not args.overwrite:
         sys.exit(f"{dest} already has files; pass --overwrite to replace them.")
     with tempfile.TemporaryDirectory() as tmp:
         kaggle("kernels", "output", ref, "-p", tmp, "--file-pattern", SKIP_FILES)
         tmp = Path(tmp)
-        (dest / "model").mkdir(parents=True, exist_ok=True)
+        dest.mkdir(parents=True, exist_ok=True)
         for f in (tmp / "results").glob("*"):
             shutil.copy2(f, dest / f.name)
         for f in (tmp / "model").glob("*"):
+            (dest / "model").mkdir(exist_ok=True)
             shutil.copy2(f, dest / "model" / f.name)
         for f in tmp.glob("*.log"):
             shutil.copy2(f, dest / "kaggle.log")
@@ -194,7 +218,7 @@ def main():
     p.add_argument("--dest", help="fetch: folder to download into (default: results/<run>/)")
     p.add_argument("--overwrite", action="store_true", help="fetch: replace files already in the folder")
     args = p.parse_args()
-    if args.model == "xlsr" and (args.variant != "run1" or args.finish_by):
+    if args.model != "whisper" and (args.variant != "run1" or args.finish_by):
         p.error("--variant and --finish-by are for whisper only")
     args.kaggle_user = kaggle_user(args)
     {"push": push, "status": status, "fetch": fetch}[args.action](args)

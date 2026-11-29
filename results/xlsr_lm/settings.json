@@ -1,0 +1,15 @@
+{
+  "chosen_on": "FLEURS dev",
+  "lm": "character 5-gram, add-k k=0.01",
+  "lm_text": "FLEURS train + SLR42 transcripts only",
+  "alpha": 0.6,
+  "beta": 1.5,
+  "beam": 32,
+  "no_lm_beam": 16,
+  "no_lm_beta": 0.0,
+  "dev_cer": {
+    "greedy": 0.1729,
+    "beam_no_lm": 0.1725,
+    "beam_lm": 0.1505
+  }
+}

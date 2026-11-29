@@ -1,0 +1,7 @@
+pilot,learning_rate,freeze_encoder,trainable_params_M,step,dev_cer,minutes
+P0_control,1e-05,False,242,250,0.7884,64.4
+P0_control,1e-05,False,242,500,0.4002,64.4
+P1_lr3e-5,3e-05,False,242,250,0.344,63.5
+P1_lr3e-5,3e-05,False,242,500,0.2532,63.5
+P2_frozen_encoder,1e-05,True,154,250,1.2515,37.0
+P2_frozen_encoder,1e-05,True,154,500,0.6481,37.0
