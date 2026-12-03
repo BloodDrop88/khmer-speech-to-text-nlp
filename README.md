@@ -239,17 +239,15 @@ predictions, logs) into `results/`. So the code that ran on Kaggle is the code i
 Whisper run 1, Whisper long and XLSR-53 the outputs include the trained weights (`model/model.safetensors`).
 The full log of every run is also copied into `results/<run>/kaggle.log`.
 
-| Run | Kaggle notebook | Account | GPU time | Results in |
-|---|---|---|---|---|
-| Whisper run 1 (+ the two baselines) | [khmer-whisper-run1](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-whisper-run1) | Vireakpanha | about 2 h | `results/whisper/` |
-| Whisper, no punctuation | [khmer-whisper-punct-strip](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-whisper-punct-strip) | Vireakpanha | about 2 h | `results/whisper_punct_strip/` |
-| XLSR-53 | [khmer-xlsr53](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-xlsr53) | Vireakpanha | about 7 h | `results/xlsr/` |
-| Whisper pilots | [khmer-whisper-pilots](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-whisper-pilots) | Vireakpanha | about 3 h | `results/whisper_pilots/` |
-| Whisper long | [khmer-whisper-long](https://www.kaggle.com/code/chansonazapan/khmer-whisper-long) | Chansonaza | about 4 h | `results/whisper_long/` |
+| Run | Kaggle notebook | GPU time | Results in |
+|---|---|---|---|
+| Whisper run 1 (+ the two baselines) | [khmer-whisper-run1](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-whisper-run1) | 2 h 6 m | `results/whisper/` |
+| Whisper, no punctuation | [khmer-whisper-punct-strip](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-whisper-punct-strip) | 2 h 1 m | `results/whisper_punct_strip/` |
+| XLSR-53 | [khmer-xlsr53](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-xlsr53) | 7 h 3 m | `results/xlsr/` |
+| Whisper pilots | [khmer-whisper-pilots](https://www.kaggle.com/code/vireakpanhachamroeun/khmer-whisper-pilots) | 2 h 48 m | `results/whisper_pilots/` |
+| Whisper long | [khmer-whisper-long](https://www.kaggle.com/code/chansonazapan/khmer-whisper-long) | 4 h 8 m | `results/whisper_long/` |
 
-Whisper long ran on a second account so it could use a separate GPU quota while the pilots ran on the
-first. It was pushed from the Windows laptop with the same `kaggle_job.py` command (the script works on
-Windows, macOS and Linux).
+`kaggle_job.py` works on Windows, macOS and Linux.
 
 ## Where to find the evidence
 
