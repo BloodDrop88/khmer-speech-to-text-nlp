@@ -1,4 +1,4 @@
-"""Kaggle GPU kernel: Whisper fine-tuning runs (PLAN.md).
+"""Kaggle GPU kernel: Whisper fine-tuning runs (see EXPERIMENT_LOG.md).
 
 Run 1 settings (decided Oct 26):
   - start from vanilla openai/whisper-small

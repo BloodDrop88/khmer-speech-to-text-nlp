@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1664 600" width="1664" height="600">
+<defs>
+<filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#14213D" flood-opacity="0.18"/></filter>
+<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A78D6"/><stop offset="1" stop-color="#1D5DAE"/></linearGradient>
+<linearGradient id="gx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0632F"/><stop offset="1" stop-color="#A3401A"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8DA7A"/><stop offset="1" stop-color="#E5B53C"/></linearGradient>
+<linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A5E"/><stop offset="1" stop-color="#14213D"/></linearGradient>
+<marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6370"/></marker>
+<marker id="aw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D5DAE"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A3401A"/></marker>
+<marker id="an" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker>
+</defs>
+<rect x="2" y="8" width="300" height="584" rx="20" fill="#FFFFFF" stroke="#B8B3A8" stroke-width="2.5" stroke-dasharray="9 7" filter="url(#sh)"/>
+<rect x="342" y="8" width="980" height="584" rx="20" fill="#FFFFFF" stroke="#B8B3A8" stroke-width="2.5" stroke-dasharray="9 7" filter="url(#sh)"/>
+<rect x="1362" y="8" width="300" height="584" rx="20" fill="#FFFFFF" stroke="#B8B3A8" stroke-width="2.5" stroke-dasharray="9 7" filter="url(#sh)"/>
+<circle cx="30" cy="40" r="15" fill="#14213D"/>
+<text x="30" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" >1</text>
+<text x="56" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#14213D" text-anchor="start" letter-spacing="1.2">SHARED DATA</text>
+<circle cx="370" cy="40" r="15" fill="#14213D"/>
+<text x="370" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" >2</text>
+<text x="396" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#14213D" text-anchor="start" letter-spacing="1.2">TWO MODELS · FINE-TUNED ON KAGGLE (2× NVIDIA T4)</text>
+<circle cx="1390" cy="40" r="15" fill="#14213D"/>
+<text x="1390" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle" >3</text>
+<text x="1416" y="46" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#14213D" text-anchor="start" letter-spacing="1.2">SHARED EVALUATION</text>
+<rect x="18" y="66" width="268" height="62" rx="12" fill="url(#gn)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<rect x="32" y="93.0" width="3" height="8.0" rx="1.5" fill="#FFFFFF"/>
+<rect x="37" y="88.2" width="3" height="17.6" rx="1.5" fill="#FFFFFF"/>
+<rect x="42" y="82.6" width="3" height="28.8" rx="1.5" fill="#FFFFFF"/>
+<rect x="47" y="76.2" width="3" height="41.6" rx="1.5" fill="#FFFFFF"/>
+<rect x="52" y="81.0" width="3" height="32.0" rx="1.5" fill="#FFFFFF"/>
+<rect x="57" y="86.6" width="3" height="20.8" rx="1.5" fill="#FFFFFF"/>
+<rect x="62" y="78.6" width="3" height="36.800000000000004" rx="1.5" fill="#FFFFFF"/>
+<rect x="67" y="85.0" width="3" height="24.0" rx="1.5" fill="#FFFFFF"/>
+<rect x="72" y="89.8" width="3" height="14.4" rx="1.5" fill="#FFFFFF"/>
+<rect x="77" y="93.0" width="3" height="8.0" rx="1.5" fill="#FFFFFF"/>
+<text x="92" y="93" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start" >FLEURS + SLR42</text>
+<text x="92" y="115" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#C8D1E2" text-anchor="start" >Khmer audio + transcripts</text>
+<rect x="18" y="142" width="268" height="76" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="18" y="142" width="7" height="76" rx="3" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="40" y="167" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >Resample the audio</text>
+<text x="40" y="188" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >SLR42 48 kHz → 16 kHz mono</text>
+<text x="40" y="207" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >(FLEURS is already 16 kHz)</text>
+<path d="M152,220 V230" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="18" y="234" width="268" height="76" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="18" y="234" width="7" height="76" rx="3" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="40" y="259" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >Clean the text</text>
+<text x="40" y="280" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >NFC, no zero-width chars,</text>
+<text x="40" y="299" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >no English glosses</text>
+<path d="M152,312 V322" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="18" y="326" width="268" height="76" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="18" y="326" width="7" height="76" rx="3" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="40" y="351" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >Filter the clips</text>
+<text x="40" y="372" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >≤ 30 s audio, ≤ 448 tokens</text>
+<text x="40" y="391" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >same for both models</text>
+<path d="M152,404 V414" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="18" y="418" width="268" height="76" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="18" y="418" width="7" height="76" rx="3" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="40" y="443" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >One fixed split</text>
+<text x="40" y="464" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >4,480 / 308 / 718 clips</text>
+<text x="40" y="483" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >train / dev / test</text>
+<path d="M152,496 V506" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="18" y="510" width="268" height="76" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="18" y="510" width="7" height="76" rx="3" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="40" y="535" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >Leakage check</text>
+<text x="40" y="556" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >0 dev, 0 test sentences</text>
+<text x="40" y="575" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#434D5C" text-anchor="start" >found in training</text>
+<path d="M290,311 C330,311 325,173 368,173" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<path d="M290,311 C330,311 325,447 368,447" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="358" y="62" width="948" height="244" rx="16" fill="#E3ECF8" stroke="#B5CBEA" stroke-width="1.5"/>
+<rect x="374" y="74" width="196" height="34" rx="17" fill="url(#gw)" stroke="none" stroke-width="0"/>
+<text x="472" y="97" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >A · Whisper-small</text>
+<text x="584" y="97" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#1D5DAE" text-anchor="start" >encoder–decoder · 244M parameters</text>
+<rect x="380" y="170.0" width="3" height="10.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="385" y="164.0" width="3" height="22.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="390" y="157.0" width="3" height="36.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="395" y="149.0" width="3" height="52.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="400" y="155.0" width="3" height="40.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="405" y="162.0" width="3" height="26.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="410" y="152.0" width="3" height="46.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="415" y="160.0" width="3" height="30.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="420" y="166.0" width="3" height="18.0" rx="1.5" fill="#1D5DAE"/>
+<rect x="425" y="170.0" width="3" height="10.0" rx="1.5" fill="#1D5DAE"/>
+<text x="404" y="250" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1D5DAE" text-anchor="middle" >audio</text>
+<path d="M430,175.0 H450" fill="none" stroke="#1D5DAE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aw)"/>
+<rect x="455" y="122" width="120" height="106" rx="12" fill="url(#gn)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<rect x="466.0" y="133" width="11" height="9" rx="1.5" fill="#1D3A6E"/>
+<rect x="478.5" y="133" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="491.0" y="133" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="503.5" y="133" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="516.0" y="133" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="528.5" y="133" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="541.0" y="133" width="11" height="9" rx="1.5" fill="#F6D365"/>
+<rect x="553.5" y="133" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="466.0" y="143" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="478.5" y="143" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="491.0" y="143" width="11" height="9" rx="1.5" fill="#F6D365"/>
+<rect x="503.5" y="143" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="516.0" y="143" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="528.5" y="143" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="541.0" y="143" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="553.5" y="143" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="466.0" y="153" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="478.5" y="153" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="491.0" y="153" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="503.5" y="153" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="516.0" y="153" width="11" height="9" rx="1.5" fill="#F6D365"/>
+<rect x="528.5" y="153" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="541.0" y="153" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="553.5" y="153" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="466.0" y="163" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="478.5" y="163" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="491.0" y="163" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="503.5" y="163" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="516.0" y="163" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="528.5" y="163" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<rect x="541.0" y="163" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="553.5" y="163" width="11" height="9" rx="1.5" fill="#F6D365"/>
+<rect x="466.0" y="173" width="11" height="9" rx="1.5" fill="#1D3A6E"/>
+<rect x="478.5" y="173" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="491.0" y="173" width="11" height="9" rx="1.5" fill="#5AA6EC"/>
+<rect x="503.5" y="173" width="11" height="9" rx="1.5" fill="#F6D365"/>
+<rect x="516.0" y="173" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="528.5" y="173" width="11" height="9" rx="1.5" fill="#2A78D6"/>
+<rect x="541.0" y="173" width="11" height="9" rx="1.5" fill="#9DD0F5"/>
+<rect x="553.5" y="173" width="11" height="9" rx="1.5" fill="#1D5DAE"/>
+<text x="515" y="202" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" >log-Mel</text>
+<text x="515" y="220" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#C8D1E2" text-anchor="middle" >spectrogram</text>
+<path d="M579,175.0 H599" fill="none" stroke="#1D5DAE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aw)"/>
+<rect x="617" y="110" width="145" height="106" rx="12" fill="#2A78D6" fill-opacity="0.35"/>
+<rect x="611" y="116" width="145" height="106" rx="12" fill="#2A78D6" fill-opacity="0.6"/>
+<rect x="605" y="122" width="145" height="106" rx="12" fill="url(#gw)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="677" y="160" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Encoder</text>
+<text x="677" y="182" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#DCE8F8" text-anchor="middle" >12 layers</text>
+<text x="677" y="204" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#DCE8F8" text-anchor="middle" >listens</text>
+<path d="M764,175.0 H776" fill="none" stroke="#1D5DAE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aw)"/>
+<rect x="794" y="110" width="140" height="106" rx="12" fill="#2A78D6" fill-opacity="0.35"/>
+<rect x="788" y="116" width="140" height="106" rx="12" fill="#2A78D6" fill-opacity="0.6"/>
+<rect x="782" y="122" width="140" height="106" rx="12" fill="url(#gw)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="852" y="154" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Decoder</text>
+<text x="852" y="174" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#DCE8F8" text-anchor="middle" >12 layers</text>
+<text x="852" y="194" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#DCE8F8" text-anchor="middle" >writes piece</text>
+<text x="852" y="214" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#DCE8F8" text-anchor="middle" >by piece</text>
+<path d="M936,175.0 H948" fill="none" stroke="#1D5DAE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aw)"/>
+<rect x="952" y="122" width="168" height="106" rx="12" fill="#FFFFFF" stroke="#2A78D6" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="968" y="132" width="136" height="24" rx="12" fill="#E3ECF8" stroke="#B5CBEA" stroke-width="1"/>
+<text x="1036" y="149" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1D5DAE" text-anchor="middle" >word piece 1</text>
+<rect x="968" y="164" width="136" height="24" rx="12" fill="#E3ECF8" stroke="#B5CBEA" stroke-width="1"/>
+<text x="1036" y="181" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1D5DAE" text-anchor="middle" >word piece 2</text>
+<rect x="968" y="204" width="136" height="24" rx="12" fill="#E3ECF8" stroke="#B5CBEA" stroke-width="1"/>
+<text x="1036" y="221" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#1D5DAE" text-anchor="middle" >word piece n</text>
+<text x="1036" y="200" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1D5DAE" text-anchor="middle" >⋮</text>
+<path d="M1124,175.0 H1144" fill="none" stroke="#1D5DAE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aw)"/>
+<rect x="1150" y="145.0" width="140" height="60" rx="30" fill="url(#gn)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="1220" y="182.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Khmer text</text>
+<path d="M1036,231 C1036,276 852,276 852,236" fill="none" stroke="#1D5DAE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aw)"/>
+<text x="944" y="292" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#1D5DAE" text-anchor="middle" font-style="italic">reads its own output → a built-in language model</text>
+<rect x="358" y="322" width="948" height="262" rx="16" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1.5"/>
+<rect x="374" y="334" width="166" height="34" rx="17" fill="url(#gx)" stroke="none" stroke-width="0"/>
+<text x="457" y="357" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >B · XLSR-53</text>
+<text x="554" y="357" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#A3401A" text-anchor="start" >encoder + CTC · 316M parameters</text>
+<rect x="380" y="432.0" width="3" height="10.0" rx="1.5" fill="#A3401A"/>
+<rect x="385" y="426.0" width="3" height="22.0" rx="1.5" fill="#A3401A"/>
+<rect x="390" y="419.0" width="3" height="36.0" rx="1.5" fill="#A3401A"/>
+<rect x="395" y="411.0" width="3" height="52.0" rx="1.5" fill="#A3401A"/>
+<rect x="400" y="417.0" width="3" height="40.0" rx="1.5" fill="#A3401A"/>
+<rect x="405" y="424.0" width="3" height="26.0" rx="1.5" fill="#A3401A"/>
+<rect x="410" y="414.0" width="3" height="46.0" rx="1.5" fill="#A3401A"/>
+<rect x="415" y="422.0" width="3" height="30.0" rx="1.5" fill="#A3401A"/>
+<rect x="420" y="428.0" width="3" height="18.0" rx="1.5" fill="#A3401A"/>
+<rect x="425" y="432.0" width="3" height="10.0" rx="1.5" fill="#A3401A"/>
+<text x="404" y="512" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#A3401A" text-anchor="middle" >raw audio</text>
+<path d="M430,437.0 H450" fill="none" stroke="#A3401A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ax)"/>
+<polygon points="455,384 575,400 575,474 455,490" fill="url(#gx)" filter="url(#sh)" stroke-linejoin="round"/>
+<text x="513" y="428" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" >CNN</text>
+<text x="513" y="448" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#FCE3D6" text-anchor="middle" >feature</text>
+<text x="513" y="468" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#FCE3D6" text-anchor="middle" >encoder</text>
+<path d="M579,437.0 H599" fill="none" stroke="#A3401A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ax)"/>
+<rect x="617" y="372" width="145" height="106" rx="12" fill="#E0632F" fill-opacity="0.35"/>
+<rect x="611" y="378" width="145" height="106" rx="12" fill="#E0632F" fill-opacity="0.6"/>
+<rect x="605" y="384" width="145" height="106" rx="12" fill="url(#gx)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="677" y="422" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Transformer</text>
+<text x="677" y="444" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#FCE3D6" text-anchor="middle" >24 layers</text>
+<text x="677" y="466" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#FCE3D6" text-anchor="middle" >listens</text>
+<path d="M764,437.0 H776" fill="none" stroke="#A3401A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ax)"/>
+<rect x="782" y="384" width="140" height="106" rx="12" fill="url(#gx)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="852" y="422" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="middle" >CTC</text>
+<text x="852" y="444" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#FCE3D6" text-anchor="middle" >1 character</text>
+<text x="852" y="466" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#FCE3D6" text-anchor="middle" >per 20 ms, alone</text>
+<path d="M926,437.0 H946" fill="none" stroke="#A3401A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ax)"/>
+<rect x="952" y="384" width="168" height="106" rx="12" fill="url(#gg)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="1036" y="424" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#14213D" text-anchor="middle" >Beam search</text>
+<text x="1036" y="446" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#5A4508" text-anchor="middle" >+ char 5-gram LM</text>
+<rect x="984" y="454" width="104" height="24" rx="12" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="1036" y="471" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" >★ from class</text>
+<path d="M1124,437.0 H1144" fill="none" stroke="#A3401A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ax)"/>
+<rect x="1150" y="407.0" width="140" height="60" rx="30" fill="url(#gn)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="1220" y="444.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >Khmer text</text>
+<text x="1036" y="510" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#8A6D12" text-anchor="middle" >after training · no retraining</text>
+<rect x="470" y="528" width="790" height="44" rx="22" fill="#FFFFFF" stroke="#EDC2AE" stroke-width="1.5"/>
+<text x="490" y="556" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#A3401A" text-anchor="start" >CTC, one frame per 20 ms:</text>
+<rect x="690" y="536" width="28" height="28" rx="6" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1"/>
+<text x="704" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="17" font-weight="400" fill="#14213D" text-anchor="middle" >ត</text>
+<rect x="722" y="536" width="28" height="28" rx="6" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1"/>
+<text x="736" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="17" font-weight="400" fill="#14213D" text-anchor="middle" >ត</text>
+<rect x="754" y="536" width="28" height="28" rx="6" fill="#F1F0EC" stroke="#EDC2AE" stroke-width="1"/>
+<text x="768" y="557" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#5C6370" text-anchor="middle" >_</text>
+<rect x="786" y="536" width="28" height="28" rx="6" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1"/>
+<text x="800" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="17" font-weight="400" fill="#14213D" text-anchor="middle" >្</text>
+<rect x="818" y="536" width="28" height="28" rx="6" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1"/>
+<text x="832" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="17" font-weight="400" fill="#14213D" text-anchor="middle" >រ</text>
+<rect x="850" y="536" width="28" height="28" rx="6" fill="#F1F0EC" stroke="#EDC2AE" stroke-width="1"/>
+<text x="864" y="557" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#5C6370" text-anchor="middle" >_</text>
+<rect x="882" y="536" width="28" height="28" rx="6" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1"/>
+<text x="896" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="17" font-weight="400" fill="#14213D" text-anchor="middle" >ូ</text>
+<rect x="914" y="536" width="28" height="28" rx="6" fill="#FBE8DF" stroke="#EDC2AE" stroke-width="1"/>
+<text x="928" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="17" font-weight="400" fill="#14213D" text-anchor="middle" >វ</text>
+<text x="956" y="556" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#434D5C" text-anchor="start" >→ merge repeats, drop “_” →</text>
+<rect x="1168" y="535" width="72" height="30" rx="15" fill="url(#gn)" stroke="none" stroke-width="0"/>
+<text x="1204" y="557" font-family="'Kantumruy Pro', 'Khmer Sangam MN', 'Khmer OS', sans-serif" font-size="18" font-weight="400" fill="#FFFFFF" text-anchor="middle" >ត្រូវ</text>
+<path d="M1294,175.0 C1336,175.0 1330,311 1376,311" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<path d="M1294,437.0 C1336,437.0 1330,311 1376,311" fill="none" stroke="#14213D" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="1380" y="70" width="266" height="128" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="1380" y="70" width="7" height="128" rx="3" fill="#14213D" stroke="none" stroke-width="0"/>
+<text x="1404" y="100" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#14213D" text-anchor="start" >Normalize</text>
+<circle cx="1410" cy="121" r="3.5" fill="#14213D"/>
+<text x="1422" y="126" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#434D5C" text-anchor="start" >NFC · no spaces</text>
+<circle cx="1410" cy="143" r="3.5" fill="#14213D"/>
+<text x="1422" y="148" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#434D5C" text-anchor="start" >no punctuation</text>
+<circle cx="1410" cy="165" r="3.5" fill="#14213D"/>
+<text x="1422" y="170" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#434D5C" text-anchor="start" >digits 0–9 · Latin a–z</text>
+<path d="M1513,201 V223" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="1380" y="228" width="266" height="166" rx="14" fill="url(#gn)" stroke="none" stroke-width="0" filter="url(#sh)"/>
+<text x="1513" y="292" font-family="'Space Grotesk', Inter, Arial, sans-serif" font-size="56" font-weight="700" fill="#FFFFFF" text-anchor="middle" >CER</text>
+<text x="1513" y="326" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#C8D1E2" text-anchor="middle" >substituted + deleted + inserted</text>
+<text x="1513" y="345" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#C8D1E2" text-anchor="middle" >÷ characters in the</text>
+<text x="1513" y="364" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#C8D1E2" text-anchor="middle" >correct text</text>
+<path d="M1513,397 V419" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#an)"/>
+<rect x="1380" y="424" width="266" height="150" rx="12" fill="#FBFAF7" stroke="#DDD8CC" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="1396" y="438" width="74" height="26" rx="13" fill="#1D5DAE" stroke="none" stroke-width="0"/>
+<text x="1433" y="456" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" >DEV</text>
+<text x="1480" y="456" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >choose</text>
+<text x="1396" y="486" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#434D5C" text-anchor="start" >best checkpoint, LM settings</text>
+<line x1="1396" y1="500" x2="1630" y2="500" stroke="#DDD8CC" stroke-width="1.5"/>
+<rect x="1396" y="512" width="74" height="26" rx="13" fill="#A3401A" stroke="none" stroke-width="0"/>
+<text x="1433" y="530" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle" >TEST</text>
+<text x="1480" y="530" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#14213D" text-anchor="start" >report once</text>
+<text x="1396" y="560" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#434D5C" text-anchor="start" >718 clips, never used to choose</text>
+</svg>

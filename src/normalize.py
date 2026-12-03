@@ -1,4 +1,4 @@
-"""Text normalization for Khmer transcripts (PLAN.md, decision D3).
+"""Text normalization for Khmer transcripts (EXPERIMENT_LOG.md, E1).
 
 Two levels:
   clean_text()        -> training labels. Fixes noise but keeps the text readable.

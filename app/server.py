@@ -6,9 +6,9 @@ Run from the project root:
     ASR_MODEL=<folder with a fine-tuned model, e.g. Kaggle output model/> python app/server.py     # our fine-tuned model
 Then open http://localhost:5050
 
-The browser sends ~3 s chunks of mic audio (PLAN.md D6). Each chunk is transcribed
+The browser sends ~3 s chunks of mic audio. Each chunk is transcribed
 and pushed back as a caption. The summary refreshes every ~30 s when the transcript
-has grown, or immediately on "Summarize now" (D7).
+has grown, or immediately on "Summarize now".
 """
 
 import queue

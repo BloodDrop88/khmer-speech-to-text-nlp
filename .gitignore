@@ -27,4 +27,5 @@ training/*/build/
 # Large Kaggle outputs (stay on Kaggle / local disk; GitHub limit is 100 MB per file)
 *.safetensors
 *.bin
+*.part
 results/*/logprobs_*.npz

@@ -1,4 +1,4 @@
-"""Whisper transcription for the live captioning app (PLAN.md D5: HF transformers).
+"""Whisper transcription for the live captioning app (Hugging Face transformers).
 
 The model defaults to seanghay/whisper-small-khmer-v2. To use our fine-tuned model:
     ASR_MODEL=<folder with a fine-tuned model, e.g. Kaggle output model/> python app/server.py

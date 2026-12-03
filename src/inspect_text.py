@@ -1,6 +1,6 @@
 """Character-level inspection of Khmer transcripts.
 
-Used to decide the text normalization rules (PLAN.md, decision D3):
+Used to decide the text normalization rules (EXPERIMENT_LOG.md, E1):
 which digits, punctuation, whitespace and non-Khmer characters each source uses.
 
 Usage (TSV sources, column index is 0-based):
